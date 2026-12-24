@@ -20,7 +20,7 @@ Terraform configuration that provisions my [Proxmox VE](https://www.proxmox.com/
 
 ### Pre-Requisites
 
-- [Terraform](https://developer.hashicorp.com/terraform) Installed
+- [OpenTofu](https://opentofu.org/) or [Terraform](https://developer.hashicorp.com/terraform) Installed
 - [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) Set up on a machine
 
 ### Set up SSH Agent
