@@ -2,4 +2,4 @@
 postgresql_version = "17"
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-kubernetes_version = "v1.37"
+kubernetes_version = "v1.38"
