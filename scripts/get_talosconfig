@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+tofu -chdir=terraform output -raw talosconfig > .talosconfig

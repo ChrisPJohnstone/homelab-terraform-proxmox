@@ -4,17 +4,30 @@ variable "node_name" {
   nullable    = false
 }
 
-variable "datastore_id" {
-  description = "Datastore to save file to"
+variable "talos_version_creation" {
+  description = "Version of talos linux to create cluster at"
   type        = string
   nullable    = false
-  default     = "local"
 }
 
-variable "debian_image_id" {
-  description = "File ID for debian image"
+variable "talos_version" {
+  description = "Version of talos to install"
   type        = string
   nullable    = false
+}
+
+variable "architecture" {
+  description = "Architecture for the talos image"
+  type        = string
+  nullable    = false
+  default     = "amd64"
+}
+
+variable "cluster_name" {
+  description = "Talos cluster name"
+  type        = string
+  nullable    = false
+  default     = "homelab"
 }
 
 variable "n_control_planes" {
@@ -59,42 +72,4 @@ variable "guest_gateway" {
   description = "Default gateway for the guest"
   type        = string
   nullable    = false
-}
-
-variable "guest_dns_servers" {
-  description = "DNS servers for the guest"
-  type        = list(string)
-  nullable    = false
-}
-
-variable "guest_username" {
-  description = "Username to create on vm"
-  type        = string
-  nullable    = false
-}
-
-variable "ssh_public_key_file" {
-  description = "Path to the public SSH key to install on VMs for access"
-  type        = string
-  nullable    = false
-}
-
-variable "apt_key_dir" {
-  description = "Directory for apt keys"
-  type        = string
-  nullable    = false
-  default     = "/etc/apt/keyrings/"
-}
-
-variable "kubernetes_version" {
-  description = "Version of kubernetes & CRI-O (CRI-O locks versions with kubernetes) to install"
-  type        = string
-  nullable    = false
-}
-
-variable "ssh_cmd" {
-  description = "Base SSH command to use"
-  type        = string
-  nullable    = false
-  default     = "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
 }

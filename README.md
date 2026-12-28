@@ -1,17 +1,13 @@
 # Proxmox Homelab
 
-Terraform configuration that provisions my [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) homelab using the [`bpg/proxmox`](https://registry.terraform.io/providers/bpg/proxmox/latest) provider.
+Terraform configuration that provisions my [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) homelab.
 
 ## Features
 
 - Provisions & Bootstraps a [Kubernetes](https://kubernetes.io/) cluster.
-    - [Debian](https://debian.org) cloud image used as base
-    - [Cloud-Init](https://cloud-init.io) provisions static IP per VM, SSH Access & all user configuration.
-    - Bootstraps cluster with [kubeadm](https://kubernetes.io/docs/reference/setup-tools/kubeadm/)
-    - [cri-o](https://cri-o.io/) container runtime
-    - [flannel](https://github.com/flannel-io/flannel) Container Network Interface (CNI)
+    - [Talos Linux](https://www.siderolabs.com/talos-linux) Virtual Machines
+    - [iSCSI Tools](https://github.com/siderolabs/extensions/tree/main/storage/iscsi-tools) extension
     - Configurable number of nodes (see [main.tf](./terraform/main.tf))
-    - `open-iscsi`, `nfs-common` & `iscsi_tcp` provisioned
 - VM with [PostgreSQL](https://www.postgresql.org/) database to store state for services
     - [Debian](https://debian.org) cloud image used as base
     - [Cloud-Init](https://cloud-init.io) provisions static IP, SSH access & user configuration.
@@ -114,13 +110,13 @@ This project is built to authenticate with Proxmox using API token.
 
 - Initialise Terraform
     ```sh
-    terraform init
+    tofu init
     ```
 - Deploy Resources
     ```sh
-    terraform apply
+    tofu apply
     ```
 - Destroy Resources
     ```sh
-    terraform destroy
+    tofu destroy
     ```

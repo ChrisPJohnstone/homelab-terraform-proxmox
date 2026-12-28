@@ -16,8 +16,14 @@
         {
           default = pkgs.mkShell {
             packages = with pkgs; [
+              kubectl
               opentofu
+              talosctl
             ];
+            shellHook = ''
+              export KUBECONFIG="$PWD/.kubeconfig"
+              export TALOSCONFIG="$PWD/.talosconfig"
+            '';
           };
         }
       );

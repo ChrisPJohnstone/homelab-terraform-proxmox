@@ -5,9 +5,9 @@ terraform {
       source  = "bpg/proxmox"
       version = "~> 0.126"
     }
-    null = {
-      source  = "hashicorp/null"
-      version = ">= 3.3.1, < 4.0.0"
+    talos = {
+      source  = "siderolabs/talos"
+      version = "~> 0.12"
     }
   }
 }

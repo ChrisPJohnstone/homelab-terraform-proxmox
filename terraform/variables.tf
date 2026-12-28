@@ -67,7 +67,7 @@ variable "guest_network_interface" {
   description = "Network interface name inside the guest"
   type        = string
   nullable    = false
-  default     = "ens18"
+  default     = "eth0"
 }
 
 variable "guest_subnet" {
@@ -121,8 +121,14 @@ variable "postgres_admin_password" {
   sensitive   = true
 }
 
-variable "kubernetes_version" {
-  description = "Version of kubernetes & cri-o to install"
+variable "talos_version_creation" {
+  description = "Version of talos linux to create cluster at"
+  type        = string
+  nullable    = false
+}
+
+variable "talos_version" {
+  description = "Version of talos linux to upgrade to"
   type        = string
   nullable    = false
 }
