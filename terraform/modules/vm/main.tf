@@ -19,6 +19,16 @@ resource "proxmox_virtual_environment_vm" "vm" {
     discard      = "on"
     size         = var.disk_size
   }
+  dynamic "disk" {
+    for_each = var.additional_disk_sizes
+    content {
+      datastore_id = var.datastore_id
+      interface    = "scsi${disk.key + 1}"
+      iothread     = true
+      discard      = "on"
+      size         = disk.value
+    }
+  }
   serial_device {
     device = "socket"
   }

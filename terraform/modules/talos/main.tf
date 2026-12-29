@@ -13,7 +13,8 @@ resource "talos_image_factory_schematic" "this" {
       })
       systemExtensions = {
         officialExtensions = [
-          "siderolabs/iscsi-tools"
+          "siderolabs/iscsi-tools",
+          "siderolabs/util-linux-tools",
         ]
       }
     }
@@ -31,12 +32,14 @@ module "talos_image" {
 }
 
 module "nodes" {
-  depends_on = [module.talos_image]
-  source     = "../vm"
-  count      = local.n_nodes
-  node_name  = var.node_name
-  vm_name    = "talos-${count.index}"
-  image_id   = module.talos_image[count.index].id
+  depends_on            = [module.talos_image]
+  source                = "../vm"
+  count                 = local.n_nodes
+  node_name             = var.node_name
+  vm_name               = "talos-${count.index}"
+  image_id              = module.talos_image[count.index].id
+  disk_size             = 10
+  additional_disk_sizes = [50]
 }
 
 resource "talos_machine_secrets" "this" {
@@ -46,6 +49,7 @@ resource "talos_machine_secrets" "this" {
 resource "talos_machine" "this" {
   depends_on = [
     data.talos_image_factory_urls.upgrade,
+    module.nodes,
     talos_machine_secrets.this,
   ]
   count                 = local.n_nodes

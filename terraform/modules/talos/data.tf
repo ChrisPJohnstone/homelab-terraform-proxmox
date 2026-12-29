@@ -25,17 +25,34 @@ data "talos_machine_configuration" "this" {
   cluster_name     = var.cluster_name
   machine_secrets  = talos_machine_secrets.this.machine_secrets
   machine_type     = count.index < var.n_control_planes ? "controlplane" : "worker"
-  config_patches = [yamlencode({
-    machine = {
-      network = {
-        interfaces = [{
-          interface = var.guest_network_interface
-          addresses = ["${local.node_ips[count.index]}/${var.guest_subnet_mask}"]
-          routes    = [{ gateway = var.guest_gateway }]
-        }]
+  config_patches = [
+    yamlencode({
+      machine = {
+        network = {
+          interfaces = [{
+            interface = var.guest_network_interface
+            addresses = ["${local.node_ips[count.index]}/${var.guest_subnet_mask}"]
+            routes    = [{ gateway = var.guest_gateway }]
+          }]
+        }
       }
-    }
-  })]
+    }),
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "UserVolumeConfig"
+      name       = "longhorn"
+      provisioning = {
+        diskSelector = {
+          match = "!system_disk && disk.transport == 'virtio'"
+        }
+        minSize = "1GiB"
+        grow    = true
+      }
+      filesystem = {
+        type = "xfs"
+      }
+    }),
+  ]
 }
 
 data "talos_client_configuration" "this" {

@@ -6,8 +6,10 @@ Terraform configuration that provisions my [Proxmox VE](https://www.proxmox.com/
 
 - Provisions & Bootstraps a [Kubernetes](https://kubernetes.io/) cluster.
     - [Talos Linux](https://www.siderolabs.com/talos-linux) Virtual Machines
-    - [iSCSI Tools](https://github.com/siderolabs/extensions/tree/main/storage/iscsi-tools) extension
+    - [iscsi-tools](https://github.com/siderolabs/extensions/tree/main/storage/iscsi-tools) & [util-linux-tools](https://github.com/siderolabs/extensions/tree/main/tools/util-linux) extensions
+    - Configurable static IP's
     - Configurable number of nodes (see [main.tf](./terraform/main.tf))
+    - An additional disk with configured volume for longhorn
 - VM with [PostgreSQL](https://www.postgresql.org/) database to store state for services
     - [Debian](https://debian.org) cloud image used as base
     - [Cloud-Init](https://cloud-init.io) provisions static IP, SSH access & user configuration.

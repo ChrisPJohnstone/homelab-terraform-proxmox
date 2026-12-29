@@ -65,6 +65,13 @@ variable "disk_size" {
   default     = 40
 }
 
+variable "additional_disk_sizes" {
+  description = "Additional disks to create"
+  type        = list(number)
+  nullable    = false
+  default     = []
+}
+
 variable "initialization" {
   description = "Cloud-init file IDs to attach to the VM: network_data, user_data, vendor_data, meta_data"
   type = object({
