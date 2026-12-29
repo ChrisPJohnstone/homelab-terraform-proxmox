@@ -6,7 +6,10 @@ Terraform configuration that provisions my [Proxmox VE](https://www.proxmox.com/
 
 - Provisions & Bootstraps a [Kubernetes](https://kubernetes.io/) cluster.
     - [Talos Linux](https://www.siderolabs.com/talos-linux) Virtual Machines
-    - [iscsi-tools](https://github.com/siderolabs/extensions/tree/main/storage/iscsi-tools) & [util-linux-tools](https://github.com/siderolabs/extensions/tree/main/tools/util-linux) extensions
+    - Extensions
+        - [iscsi-tools](https://github.com/siderolabs/extensions/tree/main/storage/iscsi-tools)
+        - [qemu-guest-agent](https://github.com/siderolabs/extensions/tree/main/guest-agents/qemu-guest-agent)
+        - [util-linux-tools](https://github.com/siderolabs/extensions/tree/main/tools/util-linux)
     - Configurable static IP's
     - Configurable number of nodes (see [main.tf](./terraform/main.tf))
     - An additional disk with configured volume for longhorn

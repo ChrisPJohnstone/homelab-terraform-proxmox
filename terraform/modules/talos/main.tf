@@ -14,6 +14,7 @@ resource "talos_image_factory_schematic" "this" {
       systemExtensions = {
         officialExtensions = [
           "siderolabs/iscsi-tools",
+          "siderolabs/qemu-guest-agent",
           "siderolabs/util-linux-tools",
         ]
       }
