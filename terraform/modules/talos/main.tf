@@ -39,7 +39,7 @@ module "nodes" {
   node_name             = var.node_name
   vm_name               = "talos-${count.index}"
   image_id              = module.talos_image[count.index].id
-  disk_size             = 10
+  disk_size             = 100
   additional_disk_sizes = [50]
 }
 
