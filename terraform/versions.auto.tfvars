@@ -8,4 +8,4 @@ postgresql_version = "17"
 talos_version_creation = "1.14.8"
 
 # renovate: datasource=github-releases depName=siderolabs/talos
-talos_version = "1.14.8"
+talos_version = "1.15.0"
